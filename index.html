@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Moviematch | Find movies like the ones you love</title>
+  <meta name="description" content="Pick a movie you love and get recommendations based on plot similarity and genre." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#" id="brandLink" aria-label="Moviematch home">
+      <svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="50" r="44" fill="none" stroke="currentColor" stroke-width="8" />
+        <circle cx="50" cy="50" r="9" fill="currentColor" />
+        <circle cx="50" cy="24" r="8" fill="currentColor" />
+        <circle cx="72.5" cy="63" r="8" fill="currentColor" />
+        <circle cx="27.5" cy="63" r="8" fill="currentColor" />
+      </svg>
+      <span>Moviematch</span>
+    </a>
+
+    <button class="api-status" id="apiStatus" type="button" data-state="checking" title="Check API connection">
+      <span class="dot" aria-hidden="true"></span>
+      <span id="apiStatusText">Connecting to API</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <!-- Hero + search -->
+    <section class="hero">
+      <h1>Name a movie you loved. We'll find your next one.</h1>
+      <p class="hero-sub">
+        Recommendations come from two places: films with a similar story, and popular films in the same genre.
+      </p>
+
+      <form class="search" id="searchForm" role="search" autocomplete="off">
+        <label class="sr-only" for="searchInput">Movie title</label>
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+          <path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Try Inception, Toy Story or The Dark Knight"
+          role="combobox"
+          aria-expanded="false"
+          aria-controls="suggestions"
+          aria-autocomplete="list"
+          maxlength="120"
+        />
+        <button class="btn-primary" id="searchBtn" type="submit">Get recommendations</button>
+        <ul class="suggestions" id="suggestions" role="listbox" aria-label="Movie suggestions" hidden></ul>
+      </form>
+    </section>
+
+    <!-- Loading view -->
+    <section class="view" id="loadingView" hidden aria-live="polite" aria-busy="true">
+      <div class="loader">
+        <svg class="reel" viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="4" />
+          <circle cx="50" cy="50" r="7" fill="currentColor" />
+          <g fill="none" stroke="currentColor" stroke-width="4">
+            <circle cx="50" cy="23" r="9" />
+            <circle cx="73.4" cy="36.5" r="9" />
+            <circle cx="73.4" cy="63.5" r="9" />
+            <circle cx="50" cy="77" r="9" />
+            <circle cx="26.6" cy="63.5" r="9" />
+            <circle cx="26.6" cy="36.5" r="9" />
+          </g>
+        </svg>
+        <p class="loader-text" id="loaderText">Finding your movie</p>
+      </div>
+
+      <div class="skeleton-featured" aria-hidden="true">
+        <div class="sk sk-poster"></div>
+        <div class="sk-lines">
+          <div class="sk sk-line w60"></div>
+          <div class="sk sk-line w30"></div>
+          <div class="sk sk-line"></div>
+          <div class="sk sk-line"></div>
+          <div class="sk sk-line w80"></div>
+        </div>
+      </div>
+      <div class="grid" id="loadingGrid" aria-hidden="true"></div>
+    </section>
+
+    <!-- Error view -->
+    <section class="view" id="errorView" hidden>
+      <div class="notice notice-error" role="alert">
+        <h2 id="errorTitle">Something went wrong</h2>
+        <p id="errorMessage"></p>
+        <div class="notice-actions">
+          <button class="btn-primary" id="retryBtn" type="button">Try again</button>
+          <button class="btn-ghost" id="errorBackBtn" type="button">Back to browse</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results view -->
+    <section class="view" id="resultsView" hidden>
+      <button class="btn-back" id="backBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to browse
+      </button>
+
+      <div id="featured"></div>
+
+      <div class="rec-section">
+        <div class="rec-head">
+          <h2>Movies with a similar story</h2>
+          <p>Ranked by how closely their plots and keywords match.</p>
+        </div>
+        <div id="tfidfGrid"></div>
+      </div>
+
+      <div class="rec-section">
+        <div class="rec-head">
+          <h2 id="genreTitle">More from the same genre</h2>
+          <p>Popular films that share the main genre.</p>
+        </div>
+        <div id="genreGrid"></div>
+      </div>
+    </section>
+
+    <!-- Browse feed -->
+    <section class="view" id="feedView">
+      <div class="feed-head">
+        <h2 id="feedTitle">Trending today</h2>
+        <div class="tabs" id="feedTabs" role="group" aria-label="Browse category">
+          <button type="button" data-category="trending" aria-pressed="true">Trending</button>
+          <button type="button" data-category="popular" aria-pressed="false">Popular</button>
+          <button type="button" data-category="top_rated" aria-pressed="false">Top rated</button>
+          <button type="button" data-category="now_playing" aria-pressed="false">In theaters</button>
+          <button type="button" data-category="upcoming" aria-pressed="false">Upcoming</button>
+        </div>
+      </div>
+      <p class="feed-hint">Select any poster to get recommendations based on that movie.</p>
+      <div class="grid" id="feedGrid"></div>
+      <p class="feed-error" id="feedError" hidden></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Movie data and images from TMDB. Not endorsed or certified by TMDB.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
