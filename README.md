@@ -1,10 +1,12 @@
 # MovieMatch - Movie Recommendation System
 
-MovieMatch is a movie discovery and recommendation application that combines **Natural Language Processing (NLP)** with real-time movie information from the [The Movie Database (TMDB)](https://www.themoviedb.org/).
+MovieMatch is a movie discovery and recommendation application that combines **Natural Language Processing (NLP)** with real-time movie information from [The Movie Database (TMDB)](https://www.themoviedb.org/).
 
 The application allows users to search for movies, explore trending titles, and discover similar movies through content-based filtering using **TF-IDF and Cosine Similarity**.
 
 It also integrates the TMDB API to provide genre-based recommendations and real-time movie information.
+
+---
 
 ## Features
 
@@ -19,6 +21,8 @@ It also integrates the TMDB API to provide genre-based recommendations and real-
 - **API Status:** Health and API connection status indicators.
 - **Accessibility:** Keyboard-friendly navigation and ARIA-supported search suggestions.
 
+---
+
 ## Technology Stack
 
 | Category | Technologies |
@@ -32,6 +36,8 @@ It also integrates the TMDB API to provide genre-based recommendations and real-
 | HTTP Client | HTTPX |
 | Environment Management | Python-dotenv |
 | Model Storage | Pickle |
+
+---
 
 ## Project Structure
 
@@ -49,7 +55,7 @@ MovieMatch/
 │
 ├── df.pkl                  # Processed movie DataFrame
 ├── indices.pkl             # Movie title-to-index mapping
-├── tfidf.pkl               # Trained TF-IDF vectorizer
+├── tfidf.pkl                # Trained TF-IDF vectorizer
 ├── tfidf_matrix.pkl        # Precomputed TF-IDF feature matrix
 │
 ├── requirements.txt        # Python dependencies
@@ -59,9 +65,11 @@ MovieMatch/
 └── README.md               # Project documentation
 ```
 
+---
+
 ## How It Works
 
-MovieMatch uses a content-based filtering approach to recommend movies based on their textual descriptions and metadata.
+MovieMatch uses a **content-based filtering** approach to recommend movies based on their textual descriptions and metadata.
 
 ### 1. Data Preprocessing
 
@@ -81,11 +89,15 @@ The combined movie descriptions are converted into numerical feature vectors usi
 
 TF-IDF assigns importance to words based on their frequency in a movie's description and their distribution across the dataset.
 
+This allows the system to represent each movie as a numerical vector.
+
 ### 3. Cosine Similarity
 
 Cosine similarity measures the similarity between the vector representations of movies.
 
 Movies with higher cosine similarity scores are considered more similar and are ranked accordingly.
+
+This helps identify movies with similar storylines, genres, and descriptions.
 
 ### 4. FastAPI Backend
 
@@ -107,6 +119,8 @@ The JavaScript frontend communicates with the FastAPI backend and displays:
 - Genre-based recommendations
 - Trending and popular movies
 
+---
+
 ## Installation and Setup
 
 ### Prerequisites
@@ -122,10 +136,12 @@ Make sure you have the following installed:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/<your-username>/<your-repository>.git
+git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
 
-cd <your-repository>
+cd YOUR_REPOSITORY
 ```
+
+Replace `YOUR_USERNAME` and `YOUR_REPOSITORY` with your actual GitHub username and repository name.
 
 ### Step 2: Create a Virtual Environment
 
@@ -165,6 +181,8 @@ TMDB_API_KEY=your_tmdb_api_key
 
 **Important:** Never upload your `.env` file or expose your API key publicly.
 
+---
+
 ## Running the Application
 
 MovieMatch consists of a FastAPI backend and a frontend built using HTML, CSS, and JavaScript.
@@ -203,6 +221,8 @@ http://127.0.0.1:5500/index.html
 
 If you change the backend host or port, update the `API_BASE` variable in `script.js` accordingly.
 
+---
+
 ## API Endpoints
 
 The FastAPI backend exposes the following endpoints:
@@ -219,27 +239,27 @@ The FastAPI backend exposes the following endpoints:
 
 ### Example API Requests
 
-**Search for a movie and retrieve recommendations:**
+**1. Search for a movie and retrieve recommendations:**
 
-```text
+```http
 GET /movie/search?query=Inception&tfidf_top_n=12&genre_limit=12
 ```
 
-**Get TF-IDF recommendations:**
+**2. Get TF-IDF recommendations:**
 
-```text
+```http
 GET /recommend/tfidf?title=Toy%20Story&top_n=10
 ```
 
-**Browse trending movies:**
+**3. Browse trending movies:**
 
-```text
+```http
 GET /home?category=trending&limit=24
 ```
 
-**Search movies through TMDB:**
+**4. Search movies through TMDB:**
 
-```text
+```http
 GET /tmdb/search?query=dark%20knight&page=1
 ```
 
@@ -248,6 +268,8 @@ Interactive API documentation is available through Swagger UI:
 ```text
 http://127.0.0.1:8000/docs
 ```
+
+---
 
 ## Rebuilding the Recommendation Model
 
@@ -269,6 +291,8 @@ tfidf_matrix.pkl
 ```
 
 6. Restart the FastAPI backend.
+
+---
 
 ## Troubleshooting
 
@@ -304,6 +328,8 @@ TMDB-based genre recommendations may still work.
 - Ensure TMDB API requests are working.
 - Check the backend logs for errors.
 
+---
+
 ## Machine Learning Concepts Used
 
 | Concept | Purpose |
@@ -314,14 +340,16 @@ TMDB-based genre recommendations may still work.
 | Feature Extraction | Extracts meaningful information from movie metadata |
 | Ranking | Sorts recommendations based on similarity scores |
 
+---
+
 ## Acknowledgements
 
 - [The Movie Database (TMDB)](https://www.themoviedb.org/) for providing movie metadata, posters, ratings, and movie information.
 - [Scikit-learn](https://scikit-learn.org/) for TF-IDF vectorization and machine learning utilities.
 - [FastAPI](https://fastapi.tiangolo.com/) for providing the backend API framework.
 
-**Disclaimer:** This project uses the TMDB API but is not endorsed, certified, or otherwise approved by TMDB.
+---
 
-#   M o v i e _ R e c o m m e n d a t i o n _ S y s t e m _ u s i n g _ N L P  
- #   M o v i e _ R e c o m m e n d a t i o n _ S y s t e m _ u s i n g _ N L P  
- 
+## Disclaimer
+
+This project uses the TMDB API but is not endorsed, certified, or otherwise approved by TMDB.
