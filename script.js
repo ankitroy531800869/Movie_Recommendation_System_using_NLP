@@ -11,7 +11,7 @@
   "use strict";
 
   // Change this if your backend runs on a different host/port
-  const API_BASE = "http://127.0.0.1:8000";
+  const API_BASE = "https://movie-recommendation-system-using-nlp-4s2t.onrender.com";
 
   const FEED_TITLES = {
     trending: "Trending today",
